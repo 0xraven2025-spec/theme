@@ -1324,5 +1324,6 @@
         "en": "Private storefront theme for Stick Care"
     },
     "author_email": "support@stick-brand.info",
-    "support_url": "https://stick-care.com/"
+    "support_url": "https://stick-care.com/",
+    "repository": "https://github.com/0xraven2025-spec/theme"
 }
