@@ -1,0 +1,66 @@
+{% extends "layouts.master" %}
+
+{% block content %}
+{% set rtl = theme.is_rtl %}
+{% set desktop = theme.settings.get('stick_hero_image') %}
+{% set mobile = theme.settings.get('stick_hero_mobile') %}
+{% set editorial = theme.settings.get('stick_story_image') %}
+{% set about = theme.settings.get('stick_about_url')|default('#stick-story') %}
+<div class="stick-home">
+  <section class="stick-hero" aria-labelledby="stick-title">
+    {% if desktop or mobile %}
+      <picture class="stick-hero__media">
+        {% if mobile %}<source media="(max-width: 640px)" srcset="{{ mobile }}">{% endif %}
+        <img src="{{ desktop|default(mobile) }}" alt="" fetchpriority="high">
+      </picture>
+    {% endif %}
+    <div class="stick-wrap stick-hero__inner">
+      <div class="stick-hero__copy">
+        <h1 id="stick-title">{{ theme.settings.get('stick_hero_title')|default(rtl ? 'لاصقات تناسب يومك' : 'Patches for your day') }}</h1>
+        <p>{{ theme.settings.get('stick_hero_text')|default(rtl ? 'تسوّق لاصقات ستيك للنوم والطاقة والتركيز والاستشفاء.' : 'Explore Stick patches for sleep, energy, focus and recovery.') }}</p>
+        <div class="stick-actions">
+          <a class="stick-button" href="{{ theme.settings.get('stick_shop_url')|default('#stick-products') }}">{{ theme.settings.get('stick_shop_label')|default(rtl ? 'تسوّق اللاصقات' : 'Shop patches') }}</a>
+          <a class="stick-button stick-button--white" href="{{ about }}">{{ theme.settings.get('stick_about_label')|default(rtl ? 'تعرّف على ستيك' : 'About Stick') }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="stick-section stick-wrap" id="stick-products" aria-labelledby="stick-products-title">
+    <h2 id="stick-products-title">{{ theme.settings.get('stick_products_title')|default(rtl ? 'تسوّق لاصقات ستيك' : 'Shop Stick patches') }}</h2>
+    <salla-products-list source="latest"></salla-products-list>
+  </section>
+  <section class="stick-section stick-benefits" aria-labelledby="stick-benefits-title">
+    <div class="stick-wrap">
+      <h2 id="stick-benefits-title">{{ theme.settings.get('stick_benefits_title')|default(rtl ? 'تسوّق حسب احتياجك' : 'Shop by benefit') }}</h2>
+      <div class="stick-benefits__grid">
+        {% for benefit in [
+          {id: 'energy', ar: 'الطاقة', en: 'Energy'},
+          {id: 'sleep', ar: 'النوم', en: 'Sleep'},
+          {id: 'focus', ar: 'التركيز', en: 'Focus'},
+          {id: 'recovery', ar: 'الاستشفاء', en: 'Recovery'}
+        ] %}
+          <a class="stick-benefit stick-benefit--{{ benefit.id }}" href="{{ theme.settings.get('stick_' ~ benefit.id ~ '_url')|default('#stick-products') }}">
+            {{ theme.settings.get('stick_' ~ benefit.id ~ '_label')|default(rtl ? benefit.ar : benefit.en) }}
+            <span aria-hidden="true">{{ rtl ? '↖' : '↗' }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  <section class="stick-section stick-wrap" id="stick-story" aria-labelledby="stick-story-title">
+    <div class="stick-story{{ editorial ? ' stick-story--split' : '' }}">
+      {% if editorial %}<img src="{{ editorial }}" alt="" loading="lazy">{% endif %}
+      <div>
+        <h2 id="stick-story-title">{{ theme.settings.get('stick_story_title')|default(rtl ? 'تعرّف على لاصقات ستيك' : 'Get to know Stick patches') }}</h2>
+        <p>{{ theme.settings.get('stick_story_text')|default(rtl ? 'شوف مكونات كل لاصقة وطريقة استخدامها في صفحة المنتج.' : 'See each product page for ingredients and directions.') }}</p>
+        <a class="stick-button stick-button--white" href="#stick-products">{{ theme.settings.get('stick_shop_label')|default(rtl ? 'تسوّق اللاصقات' : 'Shop patches') }}</a>
+      </div>
+    </div>
+  </section>
+</div>
+{% component home %}
+{% endblock %}
+
+{% block scripts %}
+<script defer src="{{ 'home.js' | asset }}"></script>
+{% endblock %}
